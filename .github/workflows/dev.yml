@@ -1,6 +1,7 @@
 name: Dev checks
 
 # Every push to dev and every pull request into dev. The image job runs only after every check passes.
+# The schedule runs on the default branch (main), so it audits what is released.
 # release.yml calls this workflow too, so its checks run again before anything is published.
 
 on:
@@ -10,6 +11,8 @@ on:
     branches: [dev]
   workflow_dispatch:
   workflow_call:
+  schedule:
+    - cron: "0 3 1,15 * *"    # 1st and 15th: catch new advisories even when nothing is pushed
 
 permissions:
   contents: read
