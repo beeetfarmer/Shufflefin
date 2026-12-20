@@ -27,6 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: docker.io/library/node:24-trixie
+    env:
+      # GitHub mounts HOME at /github/home under a world-writable parent, which SWC rejects as a cache root.
+      SWC_NATIVE_BINDING_CACHE: /root/.cache/swc
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
